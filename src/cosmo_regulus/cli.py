@@ -1,10 +1,10 @@
 """Command-line interface.
 
 Usage (planned):
-    fluxdial --version
-    fluxdial env validate --source change4-lnd
-    fluxdial pareto --site connecting-ridge --quality 0.95
-    fluxdial simulate --scheduler adaptive --duration 24h
+    cosmo-regulus --version
+    cosmo-regulus env validate --source change4-lnd
+    cosmo-regulus pareto --site connecting-ridge --quality 0.95
+    cosmo-regulus simulate --scheduler adaptive --duration 24h
 """
 
 from __future__ import annotations
@@ -12,12 +12,12 @@ from __future__ import annotations
 import argparse
 import sys
 
-from fluxdial import __version__
+from cosmo_regulus import __version__
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="fluxdial",
+        prog="cosmo-regulus",
         description="Adaptive radiation-tolerance scheduling and economic Pareto curve.",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -75,7 +75,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # All commands currently stubbed out; the scaffold proves the wiring.
     print(
-        f"[fluxdial] command '{args.command}' is not yet implemented",
+        f"[cosmo-regulus] command '{args.command}' is not yet implemented",
         file=sys.stderr,
     )
     return 2

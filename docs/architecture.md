@@ -2,12 +2,12 @@
 
 ## What this project is, in three sentences
 
-`fluxdial` is the additive layer that turns existing commercial-GPU LLM-inference fault-tolerance work into a usable answer for two questions: *"what does this cost in dollars per million tokens for a given orbit and shielding budget?"* and *"how should the tolerance policy adapt in real time to changing space-radiation conditions?"* It does not reimplement what ReaLM, SAVE, or RedNet already do; it sits on top of them and adds the economic and control-theoretic pieces nobody has published. The fault model is anchored on **measured** lunar-surface dose (Chang'E-4 LND, 2020) and orbital dose (LRO CRaTER, 2011), not extrapolated from CREME96.
+`cosmo-regulus` is the additive layer that turns existing commercial-GPU LLM-inference fault-tolerance work into a usable answer for two questions: *"what does this cost in dollars per million tokens for a given orbit and shielding budget?"* and *"how should the tolerance policy adapt in real time to changing space-radiation conditions?"* It does not reimplement what ReaLM, SAVE, or RedNet already do; it sits on top of them and adds the economic and control-theoretic pieces nobody has published. The fault model is anchored on **measured** lunar-surface dose (Chang'E-4 LND, 2020) and orbital dose (LRO CRaTER, 2011), not extrapolated from CREME96.
 
 ## Module layout and responsibilities
 
 ```
-src/fluxdial/
+src/cosmo_regulus/
 ├── env/
 │   ├── change4_lnd.py       Parse Chang'E-4 LND dose-rate measurements → LET spectrum
 │   ├── crater.py            LRO CRaTER cross-check; orbital reference branch

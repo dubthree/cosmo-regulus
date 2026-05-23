@@ -3,7 +3,7 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "fluxdial"
+name = "cosmo-regulus"
 version = "0.0.1"
 description = "Adaptive radiation-tolerance scheduling and economic Pareto curve for commercial-GPU LLM inference under measured space-radiation dose."
 readme = "README.md"
@@ -47,11 +47,11 @@ dev = [
 ]
 
 [project.scripts]
-fluxdial = "fluxdial.cli:main"
+cosmo-regulus = "cosmo_regulus.cli:main"
 
 [project.urls]
-Repository = "https://github.com/wkueffer/fluxdial"
-Documentation = "https://github.com/wkueffer/fluxdial#readme"
+Repository = "https://github.com/wkueffer/cosmo-regulus"
+Documentation = "https://github.com/wkueffer/cosmo-regulus#readme"
 
 [tool.setuptools.packages.find]
 where = ["src"]

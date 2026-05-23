@@ -44,7 +44,7 @@ Experiments will run Llama 3.1 8B or Qwen 7B on consumer GPUs (24–48 GB). Beha
 
 ## 9. Project name is a placeholder
 
-`fluxdial` is a working title chosen to avoid the conflict with the ASPLOS 2026 "RadShield" paper. The real name will be chosen before any public release. Any artifact references to `fluxdial` should be considered provisional.
+`cosmo-regulus` is a working title chosen to avoid the conflict with the ASPLOS 2026 "RadShield" paper. The real name will be chosen before any public release. Any artifact references to `cosmo-regulus` should be considered provisional.
 
 ---
 

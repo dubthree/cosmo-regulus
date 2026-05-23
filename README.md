@@ -1,8 +1,8 @@
-# fluxdial
+# cosmo-regulus
 
 **Adaptive radiation-tolerance scheduling and an economic Pareto curve for commercial-GPU LLM inference under measured space-radiation dose.**
 
-> ⚠ **Working title.** `fluxdial` is a placeholder; the project will be renamed before its first public release. (The natural name "RadShield" is taken by [Wang et al., ASPLOS 2026](https://radshield.github.io/), a CPU-side framework — not GPUs, not LLMs.)
+> ⚠ **Working title.** `cosmo-regulus` is a placeholder; the project will be renamed before its first public release. (The natural name "RadShield" is taken by [Wang et al., ASPLOS 2026](https://radshield.github.io/), a CPU-side framework — not GPUs, not LLMs.)
 
 ---
 
@@ -48,10 +48,10 @@ Full prior-art recon: [`../radshield/prior-art.md`](../radshield/prior-art.md) i
 pip install -e ".[dev]"
 
 # Verify install
-fluxdial --version
+cosmo-regulus --version
 
 # (When implemented) compute a Pareto curve for the lunar polar baseline
-fluxdial pareto --site connecting-ridge --quality 0.95
+cosmo-regulus pareto --site connecting-ridge --quality 0.95
 ```
 
 The CLI subcommands are scaffolded but currently return "not yet implemented." First real numbers will appear in `docs/results.md` once the experiments run.
@@ -59,7 +59,7 @@ The CLI subcommands are scaffolded but currently return "not yet implemented." F
 ## Repository layout
 
 ```
-fluxdial/
+cosmo-regulus/
 ├── README.md                              ← this file
 ├── LICENSE                                ← Apache-2.0
 ├── pyproject.toml
@@ -67,7 +67,7 @@ fluxdial/
 │   ├── architecture.md                    what's added, how it depends on others
 │   ├── prior-art.md                       short summary; full recon in parent program
 │   └── limitations.md                     page-1 honest list
-├── src/fluxdial/
+├── src/cosmo_regulus/
 │   ├── env/                               measured space dose → per-GPU λ_SEU
 │   │   ├── change4_lnd.py                 Chang'E-4 LND ground-truth parsing
 │   │   ├── crater.py                      LRO CRaTER cross-check
