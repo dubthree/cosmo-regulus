@@ -1,6 +1,6 @@
-# Prior art (short summary)
+# Prior art
 
-This is a short summary. The **authoritative** prior-art recon for this project lives in [`../../radshield/prior-art.md`](../../radshield/prior-art.md) (the parent program package), with full citations, links, overlap percentages, and license notes for ~15 papers and 5 repositories.
+What this project cites, and what we deliberately don't do.
 
 ## Top three to read first
 
@@ -23,7 +23,3 @@ This is a short summary. The **authoritative** prior-art recon for this project 
 2. **Adaptive scheduler** that reads a live particle-flux signal and dials tolerance primitives in real time, with SEP-event-mode escalation. Primitives exist piecemeal; the controller does not.
 
 Both gaps are small but real, and both are directly useful to anyone designing a flight system (lunar surface or LEO orbital).
-
-## Naming note
-
-The natural name "RadShield" is taken by Wang et al., ASPLOS 2026 — a CPU-side SEU/SEL framework targeting SmallSats and Perseverance compute. This project is GPU-side and LLM-targeted; the projects do not compete, but to avoid the name collision this project is published as `cosmo-regulus`.

@@ -78,6 +78,4 @@ This project lives inside the larger `spacexai-mission/` program package:
 
 - [`../../README.md`](../../README.md) — program top-level index
 - [`../../01-unified-plan.md`](../../01-unified-plan.md) — unified program plan; §6 motivates this project as the load-bearing assumption-validator for the commercial-GPU lunar compute bet
-- [`../../radshield/plan.md`](../../radshield/plan.md) — the original demonstrator plan (this project is the pivoted, scope-tightened execution of that plan)
-- [`../../radshield/prior-art.md`](../../radshield/prior-art.md) — full prior-art recon
 - [`../../engineering/gpu-radiation-analysis.md`](../../engineering/gpu-radiation-analysis.md) — independent grounding work on the measured-dose anchors

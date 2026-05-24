@@ -37,7 +37,7 @@ A small Python library and CLI that answers two questions, quantitatively:
 | **Chang'E-4 LND** — Zhang et al., *Science Advances* 2020. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC7518862/) | **Primary anchor.** First time-resolved dose-rate measurement on the lunar surface (~116 mGy(Si)/yr unshielded). Every downstream λ_SEU number is traceable to this measurement, not to CREME96 extrapolation. |
 | **LRO CRaTER** — Mazur et al., *Space Weather* 2011. [AGU](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2010SW000641) | Secondary anchor; cross-checks Chang'E-4 within ~15%. Orbital-comparison branch. |
 
-Full prior-art recon: [`../radshield/prior-art.md`](../radshield/prior-art.md) in the parent program package.
+More detail on what we cite and what we deliberately don't do: [`docs/prior-art.md`](docs/prior-art.md).
 
 ## Quickstart
 
@@ -63,7 +63,7 @@ cosmo-regulus/
 ├── pyproject.toml
 ├── docs/
 │   ├── architecture.md                    what's added, how it depends on others
-│   ├── prior-art.md                       short summary; full recon in parent program
+│   ├── prior-art.md                       what we cite and what we deliberately don't do
 │   └── limitations.md                     page-1 honest list
 ├── src/cosmo_regulus/
 │   ├── env/                               measured space dose → per-GPU λ_SEU
