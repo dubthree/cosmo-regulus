@@ -42,10 +42,6 @@ The strongest version of this work would include a single HBM-based GPU subjecte
 
 Experiments will run Llama 3.1 8B or Qwen 7B on consumer GPUs (24–48 GB). Behavior at 70B+ or frontier scale is extrapolated linearly. Real behavior may differ; documented in the experiments folder.
 
-## 9. Project name is a placeholder
-
-`cosmo-regulus` is a working title chosen to avoid the conflict with the ASPLOS 2026 "RadShield" paper. The real name will be chosen before any public release. Any artifact references to `cosmo-regulus` should be considered provisional.
-
 ---
 
 **Listing these strengthens the work**, not weakens it. A reviewer who sees these on page one knows what is and is not being claimed. The work that *doesn't* state its limits is the work to be suspicious of.

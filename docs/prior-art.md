@@ -26,4 +26,4 @@ Both gaps are small but real, and both are directly useful to anyone designing a
 
 ## Naming note
 
-The natural name "RadShield" is taken by Wang et al., ASPLOS 2026 — a CPU-side SEU/SEL framework targeting SmallSats and Perseverance compute. This project is GPU-side and LLM-targeted; the projects do not compete. Pick a non-conflicting name before public release.
+The natural name "RadShield" is taken by Wang et al., ASPLOS 2026 — a CPU-side SEU/SEL framework targeting SmallSats and Perseverance compute. This project is GPU-side and LLM-targeted; the projects do not compete, but to avoid the name collision this project is published as `cosmo-regulus`.

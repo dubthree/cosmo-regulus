@@ -2,8 +2,6 @@
 
 **Adaptive radiation-tolerance scheduling and an economic Pareto curve for commercial-GPU LLM inference under measured space-radiation dose.**
 
-> ⚠ **Working title.** `cosmo-regulus` is a placeholder; the project will be renamed before its first public release. (The natural name "RadShield" is taken by [Wang et al., ASPLOS 2026](https://radshield.github.io/), a CPU-side framework — not GPUs, not LLMs.)
-
 ---
 
 ## What this is
