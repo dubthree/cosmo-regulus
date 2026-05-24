@@ -32,8 +32,7 @@ class DetectionPrimitive(Protocol):
     cost_throughput_pct: float  # estimated overhead
     catches_what: str  # short description
 
-    def apply(self, *args, **kwargs):
-        ...
+    def apply(self, *args, **kwargs): ...
 
 
 class RecoveryPrimitive(Protocol):
@@ -43,8 +42,7 @@ class RecoveryPrimitive(Protocol):
     cost_when_triggered: str  # short description
     triggered_by: str  # which detection primitive(s)
 
-    def apply(self, *args, **kwargs):
-        ...
+    def apply(self, *args, **kwargs): ...
 
 
 # TODO: implement at least one of each as a working stub for the scheduler tests

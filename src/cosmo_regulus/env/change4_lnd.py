@@ -34,9 +34,7 @@ def load_dose_timeseries():
 
     Returns a pandas DataFrame indexed by mission elapsed time.
     """
-    raise NotImplementedError(
-        "TODO: pull from published supplementary data or NTRS mirror"
-    )
+    raise NotImplementedError("TODO: pull from published supplementary data or NTRS mirror")
 
 
 def reproduce_published_number() -> float:

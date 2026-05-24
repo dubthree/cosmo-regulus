@@ -53,6 +53,4 @@ def compute_seu_rate(
 
     Returns a single scalar rate suitable for a Poisson process simulator.
     """
-    raise NotImplementedError(
-        "TODO: integrate spectrum * cross_section * sensitive_bits"
-    )
+    raise NotImplementedError("TODO: integrate spectrum * cross_section * sensitive_bits")
