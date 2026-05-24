@@ -48,11 +48,27 @@ pip install -e ".[dev]"
 # Verify install
 cosmo-regulus --version
 
-# (When implemented) compute a Pareto curve for the lunar polar baseline
+# Compute the first-cut Pareto curve for the lunar polar baseline
 cosmo-regulus pareto --site connecting-ridge --quality 0.95
 ```
 
-The CLI subcommands are scaffolded but currently return "not yet implemented." First real numbers will appear in `docs/results.md` once the experiments run.
+Output (writes `experiments/01-pareto-baseline/result.png` + `points.csv`):
+
+![Economic Pareto curve](experiments/01-pareto-baseline/result.png)
+
+```
+3 Pareto-optimal points (of 84 evaluated) at quality >= 0.95:
+
+ shielding_cm  replicas   scrub_h   quality     shield_$      $/M-tok
+---------------------------------------------------------------------
+          100         1     168.0    0.9627         2000         0.15
+           50         2     168.0    0.9755         1000         0.30
+           25         3     168.0    0.9723          500         0.46
+```
+
+**First-cut numbers**, anchored on Zhang 2020 Chang'E-4 LND dose data; cross-section and several rate constants are planning placeholders. See [`docs/results.md`](docs/results.md) for the full readout, the assumptions ledger, and what shifts in v1.
+
+The `simulate` subcommand (adaptive scheduler) and `env validate` (LND-data reproduction) are still scaffolded -- they will return "not yet implemented."
 
 ## Repository layout
 
@@ -104,4 +120,4 @@ Built as part of a larger lunar program package at [`../`](../) (see `../README.
 
 ## Status
 
-Pre-alpha scaffold. No working experiments yet. See [`docs/architecture.md`](docs/architecture.md) for the build sequence.
+Pre-alpha. **First end-to-end Pareto pipeline lands at this commit** -- see [`docs/results.md`](docs/results.md) for the v0 numbers. Next rungs: adaptive scheduler (`policy/`), and grounding the env model in the actual Chang'E-4 LND time series rather than the published aggregate. See [`docs/architecture.md`](docs/architecture.md) for the build sequence.
