@@ -65,3 +65,7 @@ data/cache/
 # Local environment overrides
 .env
 .envrc
+
+# Private working notes / outbound email drafts — not for public repo
+data/env/PI-email-draft.md
+data/env/*-email-draft.md
