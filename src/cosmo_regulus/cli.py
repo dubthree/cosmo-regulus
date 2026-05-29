@@ -83,7 +83,22 @@ def _run_pareto(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
 
+    if not (0.0 < args.quality <= 1.0):
+        print(
+            f"[cosmo-regulus] error: --quality must be in (0, 1]; got {args.quality}",
+            file=sys.stderr,
+        )
+        return 2
+
     points = build_pareto(quality_threshold=args.quality)
+
+    if not points:
+        print(
+            "[cosmo-regulus] error: build_pareto returned no points; "
+            "check site parameters and quality threshold",
+            file=sys.stderr,
+        )
+        return 2
 
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)

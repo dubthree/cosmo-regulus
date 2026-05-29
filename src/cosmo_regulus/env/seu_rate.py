@@ -58,6 +58,10 @@ HBM3_PER_BIT_CROSS_SECTION_cm2: float = 1e-14
 # We use the forward direction for clarity.
 EFFECTIVE_FLUX_per_dose_rate_per_cm2_per_s_per_mGy_per_yr: float = 0.04
 
+# Peak SEP-event flux multiplier over quiet-GCR background.
+# Used as the worst-case design point in the economic sweep.
+SEP_BURST_MULTIPLIER: float = 1.0e4
+
 # Seconds per year (Julian)
 SECONDS_PER_YEAR: float = 365.25 * 24.0 * 3600.0
 
@@ -136,7 +140,11 @@ def sep_event_multiplier(t_hours: float) -> float:
     """
     burst_start_hours = 12.0
     burst_end_hours = 18.0
-    burst_multiplier = 1.0e4
     if burst_start_hours <= t_hours < burst_end_hours:
-        return burst_multiplier
+        return SEP_BURST_MULTIPLIER
     return 1.0
+
+
+def peak_sep_multiplier() -> float:
+    """Return the peak SEP-event flux multiplier (worst-case design point)."""
+    return SEP_BURST_MULTIPLIER
