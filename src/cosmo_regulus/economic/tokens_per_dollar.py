@@ -43,7 +43,7 @@ DEFAULT_GPU_COST_USD: float = 30_000  # per H100-class accelerator
 DEFAULT_LAUNCH_COST_USD_PER_KG: float = 3_000  # Starship-delivered planning number
 DEFAULT_DESIGN_LIFE_YEARS: float = 25.0
 DEFAULT_GPU_MASS_KG: float = 10.0  # H100 PCIe ~1.6 kg, SXM module + carrier scales up
-DEFAULT_GPU_POWER_W: float = 700.0  # H100 SXM TDP
+DEFAULT_GPU_POWER_W: float = 700.0  # H100 SXM TDP; unused in v0 (folded into NRE), reserved for v1
 
 # Throughput baseline: 500 tok/s per H100 single-stream for a 70B dense model.
 # First-cut planning number; see module docstring.
@@ -52,7 +52,7 @@ DEFAULT_TOK_PER_S_PER_GPU: float = 500.0
 SECONDS_PER_YEAR: float = 365.25 * 24.0 * 3600.0
 
 
-@dataclass
+@dataclass(frozen=True)
 class TokenCostModel:
     """Cost-per-million-tokens model for space-based LLM inference.
 
@@ -64,7 +64,7 @@ class TokenCostModel:
     launch_cost_per_kg_usd: float = DEFAULT_LAUNCH_COST_USD_PER_KG
     design_life_years: float = DEFAULT_DESIGN_LIFE_YEARS
     gpu_mass_kg: float = DEFAULT_GPU_MASS_KG
-    power_W: float = DEFAULT_GPU_POWER_W
+    power_W: float = DEFAULT_GPU_POWER_W  # unused in v0; reserved for v1 power modeling
     replica_factor: float = 1.0
     scrub_overhead: float = 0.0
     tok_per_s_per_gpu: float = DEFAULT_TOK_PER_S_PER_GPU

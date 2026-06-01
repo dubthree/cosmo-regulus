@@ -8,7 +8,7 @@ What this project cites, and what we deliberately don't do.
 
 2. **SAVE** — Zheng et al., USENIX ATC 2025. Software-only fault tolerance for ML inference under GPU memory bit flips. Closest to our hardware target (commercial GPU, no special silicon). Read for the resilience-region methodology.
 
-3. **Chang'E-4 Lunar Lander Neutron and Dosimetry (LND)** — Zhang et al., *Science Advances* 2020. First time-resolved dose-rate measurement on the lunar surface. Anchors our fault model; every downstream λ_SEU number is traceable back to this measurement rather than to CREME96 extrapolation.
+3. **Chang'E-4 Lunar Lander Neutrons and Dosimetry (LND)** — Zhang et al., *Science Advances* 2020. First time-resolved dose-rate measurement on the lunar surface. Anchors our fault model; every downstream λ_SEU number is traceable back to this measurement rather than to CREME96 extrapolation.
 
 ## What we deliberately do NOT do
 

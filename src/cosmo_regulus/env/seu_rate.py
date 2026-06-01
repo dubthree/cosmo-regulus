@@ -10,10 +10,13 @@ where:
 - N_sensitive_bits is GPU-SKU-specific (HBM capacity * bit count)
 
 For HBM3 (commercial-GPU memory):
-- ~96 GB per H100, ~144 GB per B200 (sensitive-bit count ~10^12 to 10^13)
+- ~96 GB per H100, ~144 GB per B200 (sensitive-bit count ~8e11 to 1.2e12 bits)
 - Per-bit cross-section ~10^-14 cm^2/bit at relevant LET
-- Combined order of magnitude: 10^-6 to 10^-4 upsets/GPU/s at lunar polar surface
-  behind nominal shielding, depending on solar conditions.
+- Representative lambda_SEU values (H100, lunar polar, Chang'E-4 LND anchor):
+    quiet GCR, 0 cm shielding:    ~3.8e-2 upsets/s (~3,300/day)
+    quiet GCR, 100 cm regolith:   ~1.9e-3 upsets/s (~164/day)
+    peak SEP,  100 cm regolith:   ~19     upsets/s (~1.6M/day)  [Pareto worst-case]
+    peak SEP,  0 cm shielding:    ~380    upsets/s (~33M/day)
 
 For a 70B-param model at 2 bytes/param = 140 GB resident weights:
 - Quiet sun: 1 to 100+ bit flips per day per model copy
@@ -57,6 +60,10 @@ HBM3_PER_BIT_CROSS_SECTION_cm2: float = 1e-14
 # protons/cm^2/s per (mGy(Si)/yr). Inverting: 25 (mGy/yr) per (proton/cm^2/s).
 # We use the forward direction for clarity.
 EFFECTIVE_FLUX_per_dose_rate_per_cm2_per_s_per_mGy_per_yr: float = 0.04
+
+# Peak SEP-event flux multiplier over quiet-GCR background.
+# Used as the worst-case design point in the economic sweep.
+SEP_BURST_MULTIPLIER: float = 1.0e4
 
 # Seconds per year (Julian)
 SECONDS_PER_YEAR: float = 365.25 * 24.0 * 3600.0
@@ -136,7 +143,11 @@ def sep_event_multiplier(t_hours: float) -> float:
     """
     burst_start_hours = 12.0
     burst_end_hours = 18.0
-    burst_multiplier = 1.0e4
     if burst_start_hours <= t_hours < burst_end_hours:
-        return burst_multiplier
+        return SEP_BURST_MULTIPLIER
     return 1.0
+
+
+def peak_sep_multiplier() -> float:
+    """Return the peak SEP-event flux multiplier (worst-case design point)."""
+    return SEP_BURST_MULTIPLIER

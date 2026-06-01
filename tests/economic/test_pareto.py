@@ -4,6 +4,13 @@ import csv
 from pathlib import Path
 
 from cosmo_regulus.economic import pareto
+from cosmo_regulus.env.seu_rate import peak_sep_multiplier, sep_event_multiplier
+
+
+def test_pareto_uses_peak_sep_multiplier():
+    """peak_sep_multiplier() must equal the burst-window value and exceed background."""
+    assert peak_sep_multiplier() == sep_event_multiplier(15.0)
+    assert peak_sep_multiplier() > 1.0
 
 
 def test_build_pareto_returns_nonempty():

@@ -8,7 +8,7 @@ Sweeps the space:
 For each cell:
 1. Compute lambda_SEU from env model + shielding, at *peak SEP* (worst-case design).
 2. Compute quality delivered by (replica_count, scrub_interval) at that lambda.
-3. If quality >= threshold: keep. Else: keep and mark dominated.
+3. If quality < threshold: keep in output but exclude from Pareto eligibility.
 4. Mark Pareto-optimal cells.
 5. Plot frontier in (shielding_cost, $/M-tokens) space, colored by replica count.
 
@@ -57,7 +57,7 @@ from cosmo_regulus.economic.tokens_per_dollar import (
     DEFAULT_TOK_PER_S_PER_GPU,
     TokenCostModel,
 )
-from cosmo_regulus.env.seu_rate import compute_seu_rate, sep_event_multiplier
+from cosmo_regulus.env.seu_rate import compute_seu_rate, peak_sep_multiplier
 
 # Sweep axes (v0)
 DEFAULT_SHIELDING_CM: Sequence[float] = (0, 25, 50, 75, 100, 150, 200)
@@ -109,7 +109,6 @@ def _scrub_overhead(scrub_interval_hours: float) -> float:
 def _quality(
     lambda_seu_per_s: float,
     replica_count: int,
-    scrub_interval_hours: float,
     tok_per_s_per_gpu: float = DEFAULT_TOK_PER_S_PER_GPU,
 ) -> tuple[float, float]:
     """Return (p_flip_per_token, quality).
@@ -159,7 +158,7 @@ def build_pareto(
     """Sweep the design space, return all evaluated points + Pareto markers.
 
     Worst-case design point: each cell is evaluated at *peak SEP-event flux*
-    (sep_event_multiplier max), so a configuration that meets quality at peak
+    (peak_sep_multiplier()), so a configuration that meets quality at peak
     SEP also meets it during quiet sun. See module docstring for the quality
     model.
 
@@ -171,8 +170,7 @@ def build_pareto(
         cells remain in the list (with ``is_pareto = False``) for diagnostic
         plotting.
     """
-    # Peak SEP multiplier (sample the function at the burst midpoint).
-    peak_sep = sep_event_multiplier(15.0)
+    peak_sep = peak_sep_multiplier()
 
     all_points: list[ParetoPoint] = []
     for shielding_cm in shielding_cm_sweep:
@@ -185,7 +183,6 @@ def build_pareto(
                 _, quality = _quality(
                     lambda_seu_per_s=lam,
                     replica_count=replica_count,
-                    scrub_interval_hours=scrub_interval_hours,
                 )
                 cost_model = TokenCostModel(
                     gpu_count=gpu_count,
