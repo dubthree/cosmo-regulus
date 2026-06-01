@@ -18,9 +18,11 @@ Only HBM (High-Bandwidth Memory) faults are modeled in v0. Out of scope:
 - **Register file upsets** — much smaller cross-section, very fast turnover. Negligible at first order; not modeled.
 - **Instruction cache faults** — small target, but a single flip can corrupt control flow. Not modeled.
 
-## 3. Latch-up not addressed
+## 3. Latch-up (SEL) modeled, but on placeholder device coefficients
 
-Single-event latch-up (SEL) is potentially destructive and must be handled in hardware (current-limit detection + power-cycle). This project assumes upstream hardware mitigation exists; it does not model SEL detection or response.
+Single-event latch-up (SEL) is now modeled as a separate, potentially destructive failure mode (`env/sel_rate.py` + `economic/sel_economics.py`, surfaced via `cosmo-regulus sel`). It is treated distinctly from soft errors: SEL is NOT mitigated by ECC, scrubbing, or replicas, and a thick regolith berm barely attenuates the high-LET heavy ions that cause it (the model floors high-LET transmission well above zero). SEL therefore drives permanent hardware attrition, a replacement-CapEx line, and a hard availability floor.
+
+What is still a limitation: every device SEL coefficient (threshold LET, saturation cross-section, Weibull width/exponent, latch-up survivability) is an explicit first-cut PLACEHOLDER. Commercial GPUs (H100, B200) are not SEL-screened and publish no SEL cross-section, so these are order-of-magnitude stand-ins, not measured device parameters. The heavy-ion LET spectrum is collapsed to a scalar-integral evaluation rather than integrated differentially. Mitigation (current-limit detection + fast power-cycle) is a single modeled parameter (`latchup_survivability`): unmitigated SEL is destructive, mitigation can recover a fraction of it. Real numbers require a vendor data sheet or a heavy-ion beam test (LBNL / TAMU). This is a planning model, not flight certification.
 
 ## 4. Single GPU only
 

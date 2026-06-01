@@ -10,10 +10,13 @@ where:
 - N_sensitive_bits is GPU-SKU-specific (HBM capacity * bit count)
 
 For HBM3 (commercial-GPU memory):
-- ~96 GB per H100, ~144 GB per B200 (sensitive-bit count ~10^12 to 10^13)
+- ~96 GB per H100, ~144 GB per B200 (sensitive-bit count ~8e11 to 1.2e12 bits)
 - Per-bit cross-section ~10^-14 cm^2/bit at relevant LET
-- Combined order of magnitude: 10^-6 to 10^-4 upsets/GPU/s at lunar polar surface
-  behind nominal shielding, depending on solar conditions.
+- Representative lambda_SEU values (H100, lunar polar, Chang'E-4 LND anchor):
+    quiet GCR, 0 cm shielding:    ~3.8e-2 upsets/s (~3,300/day)
+    quiet GCR, 100 cm regolith:   ~1.9e-3 upsets/s (~164/day)
+    peak SEP,  100 cm regolith:   ~19     upsets/s (~1.6M/day)  [Pareto worst-case]
+    peak SEP,  0 cm shielding:    ~380    upsets/s (~33M/day)
 
 For a 70B-param model at 2 bytes/param = 140 GB resident weights:
 - Quiet sun: 1 to 100+ bit flips per day per model copy

@@ -1,4 +1,4 @@
-"""Chang'E-4 Lunar Lander Neutron and Dosimetry (LND) data.
+"""Chang'E-4 Lunar Lander Neutrons and Dosimetry (LND) data.
 
 Primary source:
     Zhang et al., "First measurements of the radiation dose on the lunar surface,"
